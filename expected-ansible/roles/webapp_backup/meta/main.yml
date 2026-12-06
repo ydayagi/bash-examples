@@ -1,0 +1,7 @@
+---
+dependencies:
+  - role: webapp_common
+    vars:
+      webapp_dirs:
+        - "{{ webapp_log_dir }}"
+        - "{{ webapp_backup_dir }}"

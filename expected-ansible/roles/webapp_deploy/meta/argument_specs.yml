@@ -1,0 +1,9 @@
+---
+argument_specs:
+  main:
+    short_description: Deploy the application release
+    options:
+      app_version:
+        description: Release version to deploy
+        type: str
+        required: true

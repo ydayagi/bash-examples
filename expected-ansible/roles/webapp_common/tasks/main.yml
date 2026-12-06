@@ -1,0 +1,8 @@
+---
+# From ensure_dir() in lib/common.sh; the callers pass the directories.
+- name: Ensure directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ webapp_dirs }}"

@@ -1,0 +1,9 @@
+---
+argument_specs:
+  main:
+    short_description: Back up the application database and prune old backups
+    options:
+      db_name:
+        description: Database to back up
+        type: str
+        default: "{{ webapp_name }}"

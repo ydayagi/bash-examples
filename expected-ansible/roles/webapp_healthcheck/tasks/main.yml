@@ -1,0 +1,12 @@
+---
+# wait_for_port is a retry loop: kept as bash (only this flow calls it).
+- name: Wait for app port to accept connections
+  ansible.builtin.script: files/wait_for_port.sh localhost {{ webapp_port }}
+  changed_when: false
+
+# curl health check -> the task an Ansible author would write.
+- name: Check health endpoint
+  ansible.builtin.uri:
+    url: "http://localhost:{{ webapp_port }}/health"
+    status_code: 200
+  changed_when: false

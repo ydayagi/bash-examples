@@ -1,0 +1,12 @@
+---
+# pg_dump | gzip is a streaming pipeline: kept as bash. chmod and find stay
+# with it — they operate on the file the pipeline creates at runtime.
+# sudo -u postgres became become_user.
+- name: Dump database and clean old backups
+  ansible.builtin.shell: |
+    set -euo pipefail
+    TIMESTAMP=$(date '+%Y%m%d_%H%M%S')
+    pg_dump "{{ db_name }}" | gzip > "{{ webapp_backup_dir }}/{{ db_name }}_${TIMESTAMP}.sql.gz"
+    chmod 600 "{{ webapp_backup_dir }}/{{ db_name }}_${TIMESTAMP}.sql.gz"
+    find "{{ webapp_backup_dir }}" -name "{{ db_name }}_*.sql.gz" -mtime +{{ webapp_backup_retention_days }} -delete
+  become_user: postgres

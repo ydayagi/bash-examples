@@ -1,0 +1,5 @@
+---
+- name: Deploy webapp
+  hosts: all
+  roles:
+    - role: webapp_deploy

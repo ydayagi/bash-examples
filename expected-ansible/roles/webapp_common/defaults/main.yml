@@ -1,0 +1,6 @@
+---
+# From config/app.env
+webapp_name: webapp
+webapp_dir: /opt/webapp
+webapp_port: 8080
+webapp_log_dir: /var/log/webapp

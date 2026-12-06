@@ -1,0 +1,5 @@
+---
+- name: Check webapp health
+  hosts: all
+  roles:
+    - role: webapp_healthcheck

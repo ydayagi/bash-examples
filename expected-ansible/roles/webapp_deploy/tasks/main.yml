@@ -1,0 +1,31 @@
+---
+# cd "$APP_DIR" disappeared: the following tasks use absolute paths.
+- name: Install runtime packages
+  ansible.builtin.package:
+    name:
+      - python3
+      - python3-venv
+    state: present
+
+- name: Download release
+  ansible.builtin.get_url:
+    url: "https://releases.example.com/{{ webapp_name }}/{{ app_version }}.tar.gz"
+    dest: "{{ webapp_dir }}/app.tar.gz"
+    mode: "0644"
+
+- name: Extract release
+  ansible.builtin.unarchive:
+    src: "{{ webapp_dir }}/app.tar.gz"
+    dest: "{{ webapp_dir }}"
+    remote_src: true
+
+- name: Install Python requirements
+  ansible.builtin.pip:
+    requirements: "{{ webapp_dir }}/requirements.txt"
+    virtualenv: "{{ webapp_dir }}/venv"
+
+- name: Enable and start app service
+  ansible.builtin.systemd:
+    name: "{{ webapp_name }}"
+    enabled: true
+    state: started
